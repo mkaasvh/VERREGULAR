@@ -67,6 +67,7 @@ final class SelectVerbTableViewCell: UITableViewCell {
         let label = UILabel()
         
         label.font = .systemFont(ofSize: 16)
+        label.textAlignment = .center
         
         return label
     }()
@@ -75,6 +76,7 @@ final class SelectVerbTableViewCell: UITableViewCell {
         let label = UILabel()
         
         label.font = .systemFont(ofSize: 16)
+        label.textAlignment = .center
         
         return label
     }()
@@ -83,14 +85,26 @@ final class SelectVerbTableViewCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle,
                   reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
+        setupUI()
     }
     
     required init?(coder: NSCoder) {
         super.init(coder: coder)
     }
     
+    //MARK: - Methods
+    func configure(with verb: Verb, isSelected: Bool) {
+        infinitiveLabel.text = verb.infinitive
+        translationLabel.text = verb.translation
+        pastLabel.text = verb.pastSimple
+        participleLabel.text = verb.participle
+        
+        checkboxImageView.image = isSelected ? State.select.image : State.unselect.image
+    }
+    
     //MARK: - Private methods
     func setupUI() {
+        selectionStyle = .none
         infinitiveView.addSubviews([infinitiveLabel, translationLabel])
         stackView.addArrangedSubviews([infinitiveView, pastLabel, participleLabel])
         addSubviews([checkboxImageView, stackView])
